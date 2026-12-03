@@ -7,6 +7,7 @@ from psycopg.rows import dict_row
 
 from app.database.connection import get_db_connection
 from app.schemas.transactions import TransactionListResponse
+from app.core.dependencies import get_current_user
 
 router = APIRouter(
     prefix='/transactions',
@@ -15,11 +16,12 @@ router = APIRouter(
 
 @router.get('', response_model=TransactionListResponse)
 def get_transactions(
-    user_id : UUID,
+    current_user: dict = Depends(get_current_user),
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     connection : Connection = Depends(get_db_connection),
 ):
+    user_id = current_user["id"]
     query = """
             SELECT
             t.id,

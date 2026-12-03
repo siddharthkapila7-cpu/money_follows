@@ -21,6 +21,7 @@ from app.services.analytics_services import (
     build_spending_investigation,
     get_largest_transactions,
     )
+from app.core.dependencies import get_current_user 
 
 
 router = APIRouter(
@@ -33,10 +34,11 @@ router = APIRouter(
     response_model=MonthlyAnalyticsResponse
 )
 def get_monthly_analytics(
-    user_id: UUID,
+    current_user: dict = Depends(get_current_user),
     months: int = Query(default=6, ge=1, le=60),
     connection: Connection = Depends(get_db_connection),
 ):
+    user_id = current_user["id"]
     results = get_monthly_spending(
         connection=connection,
         user_id=user_id,
@@ -52,10 +54,11 @@ def get_monthly_analytics(
     response_model=CategoryComparisonResponse,
 )
 def get_category_comparison(
-    user_id: UUID,
+    current_user: dict = Depends(get_current_user),
     current_month: date | None = None,
     connection: Connection = Depends(get_db_connection),
 ):
+    user_id = current_user["id"]
     comparisons = compare_category_spending(
         connection=connection,
         user_id=user_id,
@@ -70,10 +73,11 @@ def get_category_comparison(
     response_model=OverallSpendingResponse,
 )
 def get_overall_change(
-    user_id: UUID,
+    current_user: dict = Depends(get_current_user),
     current_month : date | None = None,
     connection: Connection = Depends(get_db_connection),
 ):
+    user_id = current_user["id"]
     result = get_overall_spending(
         connection=connection,
         user_id=user_id,
@@ -88,11 +92,12 @@ def get_overall_change(
     response_model=LargestCategoryIncreasesResponse,
 )
 def get_largest_increases(
-    user_id: UUID,
+    current_user: dict = Depends(get_current_user),
     limit: int = Query(default=3, ge=1, le=10),
     current_month: date | None = None,
     connection: Connection = Depends(get_db_connection),
 ):
+    user_id = current_user["id"]
     increases = get_largest_category_increases(
         connection=connection,
         user_id=user_id,
@@ -108,11 +113,12 @@ def get_largest_increases(
     response_model=SpendingInvestigationResponse,
 )
 def get_investigation_report(
-    user_id: UUID,
+    current_user: dict = Depends(get_current_user),
     limit: int = Query(default=3, ge=1, le=10),
     connection: Connection = Depends(get_db_connection),
     current_month: date | None = None,
 ):
+    user_id = current_user["id"]
     reports = build_spending_investigation(
         connection=connection,
         user_id=user_id,
