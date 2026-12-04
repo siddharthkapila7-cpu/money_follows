@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     db_user : str
     db_password : str
     jwt_secret_key: str
+    ai_provider: str = "ollama"
+    ai_model: str = "qwen3:4b"
+    ai_base_url: str = "http://localhost:11434"
 
     model_config = SettingsConfigDict(
         env_file = BACKEND_DIR/'.env',
