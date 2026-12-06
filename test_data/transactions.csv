@@ -1,0 +1,4 @@
+date,amount,type,category,merchant,description
+2026-11-01,450,expense,Groceries,BigBasket,Monthly groceries
+2026-11-03,1200,expense,Transport,Uber,Cab ride
+2026-11-05,50000,income,Salary,Employer,Monthly salary

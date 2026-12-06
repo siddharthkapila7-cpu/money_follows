@@ -45,8 +45,51 @@ def run_investigation(
 
     provider = get_ai_provider()
     answer = provider.generate(
-        system_prompt=AGENT_SYSTEM_PROMPT,
-        user_prompt=user_prompt
-    )
+    system_prompt=AGENT_SYSTEM_PROMPT,
+    user_prompt=user_prompt
+)
+
+    with connection.cursor() as cursor:
+
+        # 1. Create an investigation record
+        cursor.execute(
+            """
+            INSERT INTO investigations (
+                user_id,
+                current_month
+            )
+            VALUES (%s, %s)
+            RETURNING id;
+            """,
+            (user_id, current_month)
+        )
+
+        investigation_id = cursor.fetchone()[0]
+
+        # 2. Save the user's question
+        cursor.execute(
+            """
+            INSERT INTO agent_messages (
+                investigation_id,
+                role,
+                content
+            )
+            VALUES (%s, %s, %s);
+            """,
+            (investigation_id, "user", question)
+        )
+
+        # 3. Save the AI's answer
+        cursor.execute(
+            """
+            INSERT INTO agent_messages (
+                investigation_id,
+                role,
+                content
+            )
+            VALUES (%s, %s, %s);
+            """,
+            (investigation_id, "assistant", answer)
+        )
 
     return answer
