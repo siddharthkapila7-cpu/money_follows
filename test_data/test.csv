@@ -1,0 +1,5 @@
+date,amount,type,category,merchant,description
+2026-12-01,750,expense,Food,Restaurant A,Integration test lunch
+2026-12-02,1200,expense,Transport,Cab Service,Integration test ride
+2026-12-03,500,expense,Entertainment,Streaming Service,Integration test subscription
+2026-12-04,2000,expense,Shopping,Online Store,Integration test purchase
