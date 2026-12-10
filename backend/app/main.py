@@ -9,7 +9,10 @@ from app.api.routes.agent import router as agent_router
 app = FastAPI(
     title="Money follows",
     description="Financial investigation agent",
-    version="0.1.0"
+    version="0.1.0",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None
 )
 
 app.add_middleware(
